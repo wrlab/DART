@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="DART: Drone-based Autonomous Remote Inspection & Telemonitoring.">
+        content="DART: Drone-based Autonomous Reconstruction and Telemonitoring.">
 
   <meta name="keywords" content="indoor scanning, drone, iPhone, A-Frame, WebXR, SLAM">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DART: Drone-based Autonomous Remote Inspection and Telemonitoring</title>
+  <title>DART: Drone-based Autonomous Reconstruction and Telemonitoring</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -81,9 +81,9 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">DART: Drone-based Autonomous Remote Inspection & Telemonitoring</h1>
+          <h1 class="title is-1 publication-title">DART: Drone-based Autonomous Reconstruction and Telemonitoring</h1>
 		  <p class="paper-label">Associated Paper</p>
-		  <h2 class="paper-title">A Unified UAV Framework for Autonomous Indoor Spatial Documentation<br>Using Off-the-Shelf Hardware:<br>From Data Acquisition to Remote Review</h2>
+		  <h2 class="paper-title">An open-source smartphone-LiDAR UAV framework<br>for autonomous indoor<br>3D reconstruction and web-based remote monitoring</h2>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="">Nojin Park</a><sup>1,*</sup>,
@@ -187,22 +187,25 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            <strong>DART</strong> is a low-cost 3D reconstruction and remote inspection system built from
-            commercial UAVs and consumer smartphones (e.g., iPhones). By relying on off-the-shelf
-            hardware and existing software libraries, the system remains broadly compatible across
-            different UAV vendors with minimal customization.
+            Periodic as-is documentation of building interiors underpins maintenance planning, space reallocation and retrofit design,
+            yet it still depends on operator-traversed surveys that are costly to repeat.
+            This paper presents DART (Drone-based Autonomous Reconstruction and Telemonitoring), a computational framework that turns a commercial unmanned aerial vehicle,
+            a consumer smartphone and a 3D-printed mount into an autonomous instrument for the reverse engineering of building interiors:
+            the unmanned aerial vehicle keeps its stock flight controller and firmware, its gimbal--camera assembly is replaced by the smartphone mount,
+            and no dedicated sensor or companion computer is added. The framework organizes three computational stages into a pipeline:
           </p>
+            (i) a smartphone-side acquisition stage that fuses confidence-filtered depth and colour frames with visual--inertial pose estimates in interiors without global
+            navigation satellite system coverage and streams them to an offboard mapper;
+            (ii) a volumetric mapping and information-gain-based next-best-view exploration stage that plans the flight online over a Euclidean signed distance field; and
+            (iii) a spatio-temporal session model that keeps every recorded video frame registered to the unmanned aerial vehicle trajectory and the
+            reconstructed volume and exposes it through a WebXR interface for real-time remote monitoring and post-flight review.
           <p>
-            In our workflow, a drone-mounted smartphone performs autonomous indoor scanning while a
-            server streams results to the web for real-time, multi-user viewing via A-Frame. The system
-            first produces a coarse 3D reconstruction to provide users a global overview of the space.
-            For practical inspection tasks, users can then request targeted remote monitoring to quickly
-            examine specific regions of interest—such as cracks or defects—through high-resolution 2D
-            imagery before triggering more time-consuming accurate reconstruction.
-          </p>
-          <p>
-            This dual-stage design emphasizes practicality, cost efficiency, and universality, making
-            DART a promising solution for real-world indoor inspection and monitoring scenarios.
+            The framework was validated by repeated autonomous flights in three real building interiors against terrestrial laser-scanner ground truth,
+            yielding, after iterative closest point alignment and over reconstructed points whose nearest ground-truth point lies within 0.30\,m,
+            reconstruction root-mean-square errors of 7--12\,cm and single-flight exploration rates between $72.2 \pm 3.9\%$ and $99.2 \pm 0.7\%$.
+            Within the three spaces tested, the results indicate that commodity sensing hardware organized by the proposed pipeline can produce coarse spatial records
+            of the kind used in routine facility documentation where survey-grade precision is not required.
+            The control software and the scanning application are released as open source to facilitate reproducibility and further development.
           </p>
         </div>
       </div>
