@@ -83,7 +83,7 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">DART: Drone-based Autonomous Reconstruction and Telemonitoring</h1>
 		  <p class="paper-label">Associated Paper</p>
-		  <h2 class="paper-title">An open-source smartphone-LiDAR UAV framework<br>for autonomous indoor<br>3D reconstruction and web-based remote monitoring</h2>
+		  <h2 class="paper-title">An open-source smartphone-LiDAR UAV framework<br>for autonomous indoor 3D reconstruction and web-based remote monitoring</h2>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="">Nojin Park</a><sup>1,*</sup>,
@@ -194,11 +194,13 @@
             the unmanned aerial vehicle keeps its stock flight controller and firmware, its gimbal--camera assembly is replaced by the smartphone mount,
             and no dedicated sensor or companion computer is added. The framework organizes three computational stages into a pipeline:
           </p>
+          <p>
             (i) a smartphone-side acquisition stage that fuses confidence-filtered depth and colour frames with visual--inertial pose estimates in interiors without global
             navigation satellite system coverage and streams them to an offboard mapper;
             (ii) a volumetric mapping and information-gain-based next-best-view exploration stage that plans the flight online over a Euclidean signed distance field; and
             (iii) a spatio-temporal session model that keeps every recorded video frame registered to the unmanned aerial vehicle trajectory and the
             reconstructed volume and exposes it through a WebXR interface for real-time remote monitoring and post-flight review.
+          </p>
           <p>
             The framework was validated by repeated autonomous flights in three real building interiors against terrestrial laser-scanner ground truth,
             yielding, after iterative closest point alignment and over reconstructed points whose nearest ground-truth point lies within 0.30\,m,
